@@ -202,6 +202,37 @@ function VerticalVideo({ video, section, onOpen, suspended }) {
   );
 }
 
+// Posted Instagram reels, shown in Instagram's own embed player. Used until
+// the source files are self hosted (then they become 'vertical' videos).
+function InstagramReels({ section, showTitle, number }) {
+  return (
+    <div>
+      {showTitle ? (
+        <div className="py-20 sm:py-28">
+          <CategoryTitle section={section} number={number} />
+        </div>
+      ) : null}
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-4 px-4 sm:grid-cols-2 lg:grid-cols-3">
+        {section.instagramReels.map((reel, i) => (
+          <Reveal key={reel.id} variant="zoom" delay={i * 120}>
+            <div className="overflow-hidden rounded-lg border border-white/10 bg-white">
+              <iframe
+                src={`https://www.instagram.com/reel/${reel.id}/embed`}
+                title={reel.title}
+                loading="lazy"
+                allow="autoplay; encrypted-media; picture-in-picture; clipboard-write"
+                allowFullScreen
+                scrolling="no"
+                className="block h-[640px] w-full border-0"
+              />
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function VideoShowcase() {
   const [active, setActive] = useState(null);
   // Whether we pushed a history entry for the open lightbox (false when the
@@ -330,6 +361,13 @@ export default function VideoShowcase() {
                 </div>
               );
             })}
+            {section.instagramReels?.length ? (
+              <InstagramReels
+                section={section}
+                showTitle={groups.length === 0}
+                number={number}
+              />
+            ) : null}
           </div>
         );
       })}

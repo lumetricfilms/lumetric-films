@@ -107,6 +107,14 @@ const allSections = [
     title: "Fashion week and street interviews for The Model's Resource.",
     blurb:
       "Short form edits made as the video editor and designer at The Model's Resource, a fashion startup: event coverage, street interviews, and runway week moments cut for Instagram and TikTok.",
+    // Posted reels shown with Instagram's own player until the source files
+    // are added as self hosted vertical videos below. id is the code in the
+    // reel's link: instagram.com/reel/<id>/
+    instagramReels: [
+      { id: 'DgYhLBWu_EM', title: "The Model's Resource reel" },
+      { id: 'DeAScgNOoRt', title: "The Model's Resource reel" },
+      { id: 'Dd-F2jTCV7A', title: "The Model's Resource reel" },
+    ],
     videos: [
       // Example entry (fill in once the edit is exported):
       // {
@@ -309,5 +317,7 @@ const allSections = [
   },
 ];
 
-// Sections with no videos yet are left off the page.
-export const showcaseSections = allSections.filter((section) => section.videos.length > 0);
+// Sections with no videos or reels yet are left off the page.
+export const showcaseSections = allSections
+  .map((section) => ({ instagramReels: [], ...section }))
+  .filter((section) => section.videos.length > 0 || section.instagramReels.length > 0);

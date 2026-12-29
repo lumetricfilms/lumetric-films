@@ -2,7 +2,8 @@
 //
 //   layout: 'full' renders a full width feature tile.
 //   layout: 'half' renders a two column tile (pairs sit side by side).
-//   layout: 'vertical' renders a 9:16 tile for reels (three across).
+//   layout: 'vertical' renders a 9:16 tile for reels, in one row left to
+//        right. A section's verticalLabel shows as a small title above it.
 //   start / end are in seconds and define the silent looping preview segment.
 //
 // Video sources — each entry plays from ONE of these (src wins if both set):
@@ -98,15 +99,27 @@ const allSections = [
     ],
   },
   {
-    // TmR (The Model's Resource) fashion edits, full files on R2. Vertical
-    // 9:16 reels use layout: 'vertical' (three across on desktop).
-    id: 'fashion-editorial',
-    accent: '#f9a8d4',
-    eyebrow: 'Fashion & Editorial',
-    title: "Fashion week and street interviews for The Model's Resource.",
+    id: 'social-short-form',
+    accent: '#6ee7b7',
+    eyebrow: 'Social & Short Form',
+    title: 'Scroll stopping edits made for social.',
     blurb:
-      "Short form edits made as the video editor and designer at The Model's Resource, a fashion startup: event coverage, street interviews, and runway week moments cut for Instagram and TikTok.",
+      'Short form social content tuned for the feed, with punchy pacing and hooks designed to stop the scroll in the first second.',
+    // Small title shown above this section's row of vertical reels.
+    verticalLabel: "Made for The Model's Resource",
     videos: [
+      {
+        id: 'throw-a-fit-tiktok',
+        uploadDate: '2026-01-01',
+        duration: 'PT58S',
+        title: 'Throw a Fit · TikTok Edit',
+        youTubeId: 'Ory6In4Iu7Q',
+        start: 23,
+        end: 30,
+        layout: 'full',
+        role: 'Edited by Lumetric Films',
+        blurb: 'A short form social cut of Throw a Fit.',
+      },
       {
         id: 'tmr-la-watch-party',
         uploadDate: '2026-12-29',
@@ -171,28 +184,6 @@ const allSections = [
         layout: 'vertical',
         role: "Edited for The Model's Resource",
         blurb: "Bridal show coverage of Nadia Manjarrez for The Model's Resource.",
-      },
-    ],
-  },
-  {
-    id: 'social-short-form',
-    accent: '#6ee7b7',
-    eyebrow: 'Social & Short Form',
-    title: 'Scroll stopping edits made for social.',
-    blurb:
-      'Short form social content tuned for the feed, with punchy pacing and hooks designed to stop the scroll in the first second.',
-    videos: [
-      {
-        id: 'throw-a-fit-tiktok',
-        uploadDate: '2026-01-01',
-        duration: 'PT58S',
-        title: 'Throw a Fit · TikTok Edit',
-        youTubeId: 'Ory6In4Iu7Q',
-        start: 23,
-        end: 30,
-        layout: 'full',
-        role: 'Edited by Lumetric Films',
-        blurb: 'A short form social cut of Throw a Fit.',
       },
     ],
   },

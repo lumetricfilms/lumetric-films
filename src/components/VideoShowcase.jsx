@@ -300,6 +300,14 @@ export default function VideoShowcase() {
                       <CategoryTitle section={section} number={number} />
                     </div>
                   ) : null}
+                  {group.layout === 'vertical' && section.verticalLabel ? (
+                    <p
+                      className="px-6 pb-6 pt-16 text-center text-xs font-semibold uppercase tracking-[0.3em] sm:pt-20"
+                      style={{ color: section.accent || '#67e8f9' }}
+                    >
+                      {section.verticalLabel}
+                    </p>
+                  ) : null}
                   {group.layout === 'vertical' ? (
                     // One row, left to right. Phones and tablets scroll it
                     // sideways; on wide screens the tiles share the width.

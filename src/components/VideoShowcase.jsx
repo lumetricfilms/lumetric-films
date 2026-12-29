@@ -187,7 +187,7 @@ function VerticalVideo({ video, section, onOpen, suspended }) {
       className="group relative block aspect-[9/16] w-full overflow-hidden bg-black text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cyan-300"
     >
       <div className="absolute inset-0 transform-gpu [backface-visibility:hidden] transition-transform duration-700 ease-out group-hover:scale-[1.04]">
-        <LivePreviewPlayer video={video} cover suspended={suspended} />
+        <LivePreviewPlayer video={video} cover hoverPlay suspended={suspended} />
       </div>
       <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 p-4 sm:p-6">

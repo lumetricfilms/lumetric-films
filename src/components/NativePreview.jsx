@@ -9,7 +9,13 @@ import { posterFor } from '../lib/video.js';
 // pauses the preview while the lightbox is open. The <video> element only
 // mounts near the viewport and unmounts off screen, releasing its buffers
 // like the YT player teardown.
-export default function NativePreview({ video, scrub = false, muted = true, suspended = false }) {
+export default function NativePreview({
+  video,
+  scrub = false,
+  muted = true,
+  suspended = false,
+  hoverPlay = false,
+}) {
   const { src, start = 0, end } = video;
 
   const containerRef = useRef(null);
@@ -27,6 +33,9 @@ export default function NativePreview({ video, scrub = false, muted = true, susp
   // alone lets Chrome keep filling buffers, starving the theater stream.
   const shouldInit = near && !suspended && !prefersReducedMotion();
   const scrubEnabled = scrub && hoverCapable();
+  // hoverPlay: on mouse devices the preview waits for the pointer instead of
+  // starting when scrolled into view. Touch devices keep the in-view behavior.
+  const hoverMode = hoverPlay && hoverCapable();
 
   useEffect(() => {
     const el = videoRef.current;
@@ -109,6 +118,10 @@ export default function NativePreview({ video, scrub = false, muted = true, susp
         entries.forEach((entry) => {
           const wantVisible = entry.isIntersecting && entry.intersectionRatio >= 0.5;
           visibleWantRef.current = wantVisible;
+          if (hoverMode) {
+            if (!wantVisible) stopPreview();
+            return;
+          }
           if (wantVisible) startPreview();
           else stopPreview();
         });
@@ -117,14 +130,14 @@ export default function NativePreview({ video, scrub = false, muted = true, susp
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [startPreview, stopPreview]);
+  }, [startPreview, stopPreview, hoverMode]);
 
   // Pause while suspended (lightbox open); resume if still in view after.
   useEffect(() => {
     suspendedRef.current = suspended;
     if (suspended) stopPreview();
-    else if (visibleWantRef.current) startPreview();
-  }, [suspended, startPreview, stopPreview]);
+    else if (visibleWantRef.current && !hoverMode) startPreview();
+  }, [suspended, startPreview, stopPreview, hoverMode]);
 
   // Loop the preview stamp: jump back to `start` when passing `end`.
   const handleTimeUpdate = useCallback(() => {
@@ -205,7 +218,21 @@ export default function NativePreview({ video, scrub = false, muted = true, susp
       className="live-preview absolute inset-0"
       aria-hidden="true"
       onPointerMove={scrubEnabled ? handlePointerMove : undefined}
-      onPointerLeave={scrubEnabled ? handlePointerLeave : undefined}
+      onPointerEnter={hoverMode ? startPreview : undefined}
+      onPointerLeave={
+        hoverMode
+          ? () => {
+              stopPreview();
+              try {
+                if (videoRef.current) videoRef.current.currentTime = start;
+              } catch {
+                // ignore
+              }
+            }
+          : scrubEnabled
+            ? handlePointerLeave
+            : undefined
+      }
     >
       {posterFor(video) ? (
       <img

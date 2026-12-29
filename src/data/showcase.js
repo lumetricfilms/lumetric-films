@@ -112,7 +112,7 @@ const allSections = [
         uploadDate: '2026-12-29',
         title: "La Watch Party",
         src: 'https://pub-f28b13e3d40748758fec68cce995c20a.r2.dev/La%20Watch%20Party%201.mp4',
-        // No poster file yet: the tile stays dark until the clip starts.
+        // No poster file yet: the tile shows the video's own first frame.
         poster: false,
         start: 0,
         end: 6,
@@ -125,7 +125,7 @@ const allSections = [
         uploadDate: '2026-12-29',
         title: "Kent Anthony Show",
         src: 'https://pub-f28b13e3d40748758fec68cce995c20a.r2.dev/Kent%20Anthony%20Show.mp4',
-        // No poster file yet: the tile stays dark until the clip starts.
+        // No poster file yet: the tile shows the video's own first frame.
         poster: false,
         start: 0,
         end: 6,
@@ -138,7 +138,7 @@ const allSections = [
         uploadDate: '2026-12-29',
         title: "Gentleman's Journal \u00d7 Slowear Event",
         src: 'https://pub-f28b13e3d40748758fec68cce995c20a.r2.dev/Gentleman%27s%20Journal%20And%20Slowear%20Event.mp4',
-        // No poster file yet: the tile stays dark until the clip starts.
+        // No poster file yet: the tile shows the video's own first frame.
         poster: false,
         start: 0,
         end: 6,
@@ -147,11 +147,24 @@ const allSections = [
         blurb: "Event coverage of Gentleman's Journal and Slowear for The Model's Resource.",
       },
       {
+        id: 'tmr-halloween-2026',
+        uploadDate: '2026-12-29',
+        title: "Halloween 2026",
+        src: 'https://pub-f28b13e3d40748758fec68cce995c20a.r2.dev/Halloween%202026.mp4',
+        // No poster file yet: the tile shows the video's own first frame.
+        poster: false,
+        start: 0,
+        end: 6,
+        layout: 'vertical',
+        role: "Edited for The Model's Resource",
+        blurb: "Halloween 2026 coverage for The Model's Resource.",
+      },
+      {
         id: 'tmr-nadia-manjarrez-bridal',
         uploadDate: '2026-12-29',
         title: "Nadia Manjarrez Bridal",
         src: 'https://pub-f28b13e3d40748758fec68cce995c20a.r2.dev/Nadia%20Manjarrez%20Bridal.mp4',
-        // No poster file yet: the tile stays dark until the clip starts.
+        // No poster file yet: the tile shows the video's own first frame.
         poster: false,
         start: 0,
         end: 6,

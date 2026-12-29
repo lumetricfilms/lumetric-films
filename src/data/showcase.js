@@ -98,39 +98,80 @@ const allSections = [
     ],
   },
   {
-    // TmR (The Model's Resource) fashion edits. Vertical 9:16 reels use
-    // layout: 'vertical' (three across on desktop). The section stays hidden
-    // until it has at least one video.
+    // TmR (The Model's Resource) fashion edits, full files on R2. Vertical
+    // 9:16 reels use layout: 'vertical' (three across on desktop).
     id: 'fashion-editorial',
     accent: '#f9a8d4',
     eyebrow: 'Fashion & Editorial',
     title: "Fashion week and street interviews for The Model's Resource.",
     blurb:
       "Short form edits made as the video editor and designer at The Model's Resource, a fashion startup: event coverage, street interviews, and runway week moments cut for Instagram and TikTok.",
-    // Posted reels shown with Instagram's own player until the source files
-    // are added as self hosted vertical videos below. id is the code in the
-    // reel's link: instagram.com/reel/<id>/
-    instagramReels: [
-      { id: 'DgYhLBWu_EM', title: "The Model's Resource reel" },
-      { id: 'DeAScgNOoRt', title: "The Model's Resource reel" },
-      { id: 'Dd-F2jTCV7A', title: "The Model's Resource reel" },
-    ],
     videos: [
-      // Example entry (fill in once the edit is exported):
-      // {
-      //   id: 'tmr-pfw-rick-owens',
-      //   uploadDate: '2026-10-01',
-      //   duration: 'PT45S',
-      //   title: 'Paris Fashion Week · Rick Owens Watch Party',
-      //   src: 'https://pub-f28b13e3d40748758fec68cce995c20a.r2.dev/tmr/<file>.mp4',
-      //   previewSrc: '/videos/tmr-pfw-rick-owens-preview.mp4',
-      //   poster: '/videos/tmr-pfw-rick-owens.jpg',
-      //   start: 0,
-      //   end: 8,
-      //   layout: 'vertical',
-      //   role: "Edited by Jordan Williams for The Model's Resource",
-      //   blurb: '',
-      // },
+      {
+        id: 'tmr-india-in-paris',
+        uploadDate: '2026-12-29',
+        title: "India in Paris \u00b7 Interview",
+        src: 'https://pub-f28b13e3d40748758fec68cce995c20a.r2.dev/tmr_india_in_paris.mp4',
+        // No poster file yet: the tile stays dark until the clip starts.
+        poster: false,
+        start: 0,
+        end: 6,
+        layout: 'vertical',
+        role: "Edited for The Model's Resource",
+        blurb: "An interview from Paris, cut for The Model's Resource socials.",
+      },
+      {
+        id: 'tmr-la-watch-party',
+        uploadDate: '2026-12-29',
+        title: "La Watch Party",
+        src: 'https://pub-f28b13e3d40748758fec68cce995c20a.r2.dev/tmr_la_watch_party.mp4',
+        // No poster file yet: the tile stays dark until the clip starts.
+        poster: false,
+        start: 0,
+        end: 6,
+        layout: 'vertical',
+        role: "Edited for The Model's Resource",
+        blurb: "Watch party coverage for The Model's Resource.",
+      },
+      {
+        id: 'tmr-kent-anthony-show',
+        uploadDate: '2026-12-29',
+        title: "Kent Anthony Show",
+        src: 'https://pub-f28b13e3d40748758fec68cce995c20a.r2.dev/tmr_kent_anthony_show.mp4',
+        // No poster file yet: the tile stays dark until the clip starts.
+        poster: false,
+        start: 0,
+        end: 6,
+        layout: 'vertical',
+        role: "Edited for The Model's Resource",
+        blurb: "Runway show coverage of Kent Anthony for The Model's Resource.",
+      },
+      {
+        id: 'tmr-gentlemans-journal-slowear',
+        uploadDate: '2026-12-29',
+        title: "Gentleman's Journal \u00d7 Slowear Event",
+        src: 'https://pub-f28b13e3d40748758fec68cce995c20a.r2.dev/tmr_gentlemans_journal_slowear.mp4',
+        // No poster file yet: the tile stays dark until the clip starts.
+        poster: false,
+        start: 0,
+        end: 6,
+        layout: 'vertical',
+        role: "Edited for The Model's Resource",
+        blurb: "Event coverage of Gentleman's Journal and Slowear for The Model's Resource.",
+      },
+      {
+        id: 'tmr-nadia-manjarrez-bridal',
+        uploadDate: '2026-12-29',
+        title: "Nadia Manjarrez Bridal",
+        src: 'https://pub-f28b13e3d40748758fec68cce995c20a.r2.dev/tmr_nadia_manjarrez_bridal.mp4',
+        // No poster file yet: the tile stays dark until the clip starts.
+        poster: false,
+        start: 0,
+        end: 6,
+        layout: 'vertical',
+        role: "Edited for The Model's Resource",
+        blurb: "Bridal show coverage of Nadia Manjarrez for The Model's Resource.",
+      },
     ],
   },
   {
@@ -317,7 +358,5 @@ const allSections = [
   },
 ];
 
-// Sections with no videos or reels yet are left off the page.
-export const showcaseSections = allSections
-  .map((section) => ({ instagramReels: [], ...section }))
-  .filter((section) => section.videos.length > 0 || section.instagramReels.length > 0);
+// Sections with no videos yet are left off the page.
+export const showcaseSections = allSections.filter((section) => section.videos.length > 0);

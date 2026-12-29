@@ -431,12 +431,24 @@ export default function VideoLightbox({ active, onClose, onSelect }) {
                           : 'border-white/10 hover:border-cyan-200/50'
                       }`}
                     >
-                      <img
-                        src={posterFor(item, 'mqdefault')}
-                        alt=""
-                        loading="lazy"
-                        className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                      />
+                      {posterFor(item, 'mqdefault') ? (
+                        <img
+                          src={posterFor(item, 'mqdefault')}
+                          alt=""
+                          loading="lazy"
+                          className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                        />
+                      ) : item.src ? (
+                        <video
+                          src={`${item.src}#t=0.5`}
+                          preload="metadata"
+                          muted
+                          playsInline
+                          tabIndex={-1}
+                          aria-hidden="true"
+                          className="absolute inset-0 h-full w-full object-cover"
+                        />
+                      ) : null}
                       <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
                       {isActive ? (
                         <span className="absolute right-2 top-2 rounded-full bg-cyan-300 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-zinc-950">

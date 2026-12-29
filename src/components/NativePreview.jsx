@@ -207,6 +207,7 @@ export default function NativePreview({ video, scrub = false, muted = true, susp
       onPointerMove={scrubEnabled ? handlePointerMove : undefined}
       onPointerLeave={scrubEnabled ? handlePointerLeave : undefined}
     >
+      {posterFor(video) ? (
       <img
         src={posterFor(video)}
         alt=""
@@ -217,6 +218,20 @@ export default function NativePreview({ video, scrub = false, muted = true, susp
           playing ? 'opacity-0' : 'opacity-100'
         }`}
       />
+      ) : near ? (
+        // No poster file: a paused frame from the video itself stands in.
+        <video
+          src={`${video.src}#t=0.5`}
+          preload="metadata"
+          muted
+          playsInline
+          tabIndex={-1}
+          style={{ objectPosition: video.objectPosition }}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
+            playing ? 'opacity-0' : 'opacity-100'
+          }`}
+        />
+      ) : null}
       {shouldInit ? (
         <video
           ref={videoRef}

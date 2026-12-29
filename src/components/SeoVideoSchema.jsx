@@ -20,7 +20,7 @@ const itemList = {
       uploadDate: video.uploadDate,
       ...(video.duration ? { duration: video.duration } : {}),
       description: video.blurb || `${section.eyebrow} work by Lumetric Films.`,
-      thumbnailUrl: absolute(posterFor(video)),
+      ...(posterFor(video) ? { thumbnailUrl: absolute(posterFor(video)) } : {}),
       ...(isSelfHosted(video)
         ? { contentUrl: absolute(video.src) }
         : {

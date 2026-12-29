@@ -176,6 +176,32 @@ function BannerVideo({ video, section, onOpen, suspended }) {
   );
 }
 
+// A 9:16 tile for vertical reels (Instagram, TikTok). Three across on
+// desktop, two on phones.
+function VerticalVideo({ video, section, onOpen, suspended }) {
+  return (
+    <button
+      type="button"
+      onClick={() => onOpen(video, section)}
+      aria-label={`Play ${video.title}`}
+      className="group relative block aspect-[9/16] w-full overflow-hidden bg-black text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cyan-300"
+    >
+      <div className="absolute inset-0 transform-gpu [backface-visibility:hidden] transition-transform duration-700 ease-out group-hover:scale-[1.04]">
+        <LivePreviewPlayer video={video} cover suspended={suspended} />
+      </div>
+      <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 p-4 sm:p-6">
+        <p className="text-sm font-semibold text-white drop-shadow sm:text-lg">{video.title}</p>
+        {video.role ? (
+          <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-cyan-200 drop-shadow-[0_1px_8px_rgba(0,0,0,.9)] sm:text-xs">
+            {video.role}
+          </p>
+        ) : null}
+      </div>
+    </button>
+  );
+}
+
 export default function VideoShowcase() {
   const [active, setActive] = useState(null);
   // Whether we pushed a history entry for the open lightbox (false when the
@@ -274,6 +300,20 @@ export default function VideoShowcase() {
                       <CategoryTitle section={section} number={number} />
                     </div>
                   ) : null}
+                  {group.layout === 'vertical' ? (
+                    <div className="mx-auto grid max-w-6xl grid-cols-2 gap-2 px-2 sm:grid-cols-3">
+                      {group.videos.map((video, i) => (
+                        <Reveal key={video.id} variant="zoom" delay={i * 120}>
+                          <VerticalVideo
+                            video={video}
+                            section={section}
+                            onOpen={openVideo}
+                            suspended={suspended}
+                          />
+                        </Reveal>
+                      ))}
+                    </div>
+                  ) : (
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     {group.videos.map((video, i) => (
                       <Reveal key={video.id} variant="zoom" delay={i * 120}>
@@ -286,6 +326,7 @@ export default function VideoShowcase() {
                       </Reveal>
                     ))}
                   </div>
+                  )}
                 </div>
               );
             })}

@@ -2,6 +2,7 @@
 //
 //   layout: 'full' renders a full width feature tile.
 //   layout: 'half' renders a two column tile (pairs sit side by side).
+//   layout: 'vertical' renders a 9:16 tile for reels (three across).
 //   start / end are in seconds and define the silent looping preview segment.
 //
 // Video sources — each entry plays from ONE of these (src wins if both set):
@@ -16,7 +17,7 @@
 //        src when present so long shows don't stall on weak connections.
 //   youTubeId: YouTube fallback used until an MP4 is provided.
 
-export const showcaseSections = [
+const allSections = [
   {
     id: 'live-performances',
     accent: '#67e8f9',
@@ -93,6 +94,56 @@ export const showcaseSections = [
         objectPosition: 'center bottom',
         role: 'Filmed and edited by Lumetric Films',
         blurb: 'A look inside the Bronx Dance Academy winter show.',
+      },
+    ],
+  },
+  {
+    // TmR (The Model's Resource) fashion edits. Vertical 9:16 reels use
+    // layout: 'vertical' (three across on desktop). The section stays hidden
+    // until it has at least one video.
+    id: 'fashion-editorial',
+    accent: '#f9a8d4',
+    eyebrow: 'Fashion & Editorial',
+    title: "Fashion week and street interviews for The Model's Resource.",
+    blurb:
+      "Short form edits made as the video editor and designer at The Model's Resource, a fashion startup: event coverage, street interviews, and runway week moments cut for Instagram and TikTok.",
+    videos: [
+      // Example entry (fill in once the edit is exported):
+      // {
+      //   id: 'tmr-pfw-rick-owens',
+      //   uploadDate: '2026-10-01',
+      //   duration: 'PT45S',
+      //   title: 'Paris Fashion Week · Rick Owens Watch Party',
+      //   src: 'https://pub-f28b13e3d40748758fec68cce995c20a.r2.dev/tmr/<file>.mp4',
+      //   previewSrc: '/videos/tmr-pfw-rick-owens-preview.mp4',
+      //   poster: '/videos/tmr-pfw-rick-owens.jpg',
+      //   start: 0,
+      //   end: 8,
+      //   layout: 'vertical',
+      //   role: "Edited by Jordan Williams for The Model's Resource",
+      //   blurb: '',
+      // },
+    ],
+  },
+  {
+    id: 'social-short-form',
+    accent: '#6ee7b7',
+    eyebrow: 'Social & Short Form',
+    title: 'Scroll stopping edits made for social.',
+    blurb:
+      'Short form social content tuned for the feed, with punchy pacing and hooks designed to stop the scroll in the first second.',
+    videos: [
+      {
+        id: 'throw-a-fit-tiktok',
+        uploadDate: '2026-01-01',
+        duration: 'PT58S',
+        title: 'Throw a Fit · TikTok Edit',
+        youTubeId: 'Ory6In4Iu7Q',
+        start: 23,
+        end: 30,
+        layout: 'full',
+        role: 'Edited by Lumetric Films',
+        blurb: 'A short form social cut of Throw a Fit.',
       },
     ],
   },
@@ -256,26 +307,7 @@ export const showcaseSections = [
       },
     ],
   },
-  {
-    id: 'social-short-form',
-    accent: '#6ee7b7',
-    eyebrow: 'Social & Short Form',
-    title: 'Scroll stopping edits made for social.',
-    blurb:
-      'Short form social content tuned for the feed, with punchy pacing and hooks designed to stop the scroll in the first second.',
-    videos: [
-      {
-        id: 'throw-a-fit-tiktok',
-        uploadDate: '2026-01-01',
-        duration: 'PT58S',
-        title: 'Throw a Fit · TikTok Edit',
-        youTubeId: 'Ory6In4Iu7Q',
-        start: 23,
-        end: 30,
-        layout: 'full',
-        role: 'Edited by Lumetric Films',
-        blurb: 'A short form social cut of Throw a Fit.',
-      },
-    ],
-  },
 ];
+
+// Sections with no videos yet are left off the page.
+export const showcaseSections = allSections.filter((section) => section.videos.length > 0);

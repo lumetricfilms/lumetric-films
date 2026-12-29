@@ -346,7 +346,13 @@ export default function VideoLightbox({ active, onClose, onSelect }) {
             </button>
           </div>
 
-          <div className="relative aspect-video w-full overflow-hidden rounded-lg border border-white/10 bg-black shadow-2xl shadow-cyan-950/30">
+          <div
+            className={`relative overflow-hidden rounded-lg border border-white/10 bg-black shadow-2xl shadow-cyan-950/30 ${
+              video.layout === 'vertical'
+                ? 'mx-auto aspect-[9/16] h-[75svh] max-w-full'
+                : 'aspect-video w-full'
+            }`}
+          >
             {isNative ? (
               <NativeTheater
                 key={video.id}
@@ -419,7 +425,7 @@ export default function VideoLightbox({ active, onClose, onSelect }) {
                       onClick={() => onSelect(item)}
                       aria-label={`Play ${item.title}`}
                       aria-current={isActive}
-                      className={`group relative block aspect-video w-full overflow-hidden rounded-md border text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 ${
+                      className={`group relative block w-full overflow-hidden rounded-md border text-left ${item.layout === 'vertical' ? 'aspect-[9/16]' : 'aspect-video'} transition focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 ${
                         isActive
                           ? 'border-cyan-300 ring-2 ring-cyan-300/60'
                           : 'border-white/10 hover:border-cyan-200/50'

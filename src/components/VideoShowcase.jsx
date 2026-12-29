@@ -301,9 +301,16 @@ export default function VideoShowcase() {
                     </div>
                   ) : null}
                   {group.layout === 'vertical' ? (
-                    <div className="mx-auto grid max-w-6xl grid-cols-2 gap-2 px-2 sm:grid-cols-3">
+                    // One row, left to right. Phones and tablets scroll it
+                    // sideways; on wide screens the tiles share the width.
+                    <div className="flex snap-x snap-mandatory gap-2 overflow-x-auto px-2 pb-2 lg:overflow-visible">
                       {group.videos.map((video, i) => (
-                        <Reveal key={video.id} variant="zoom" delay={i * 120}>
+                        <Reveal
+                          key={video.id}
+                          variant="zoom"
+                          delay={i * 120}
+                          className="w-[62vw] shrink-0 snap-start sm:w-[38vw] lg:w-auto lg:min-w-0 lg:flex-1"
+                        >
                           <VerticalVideo
                             video={video}
                             section={section}

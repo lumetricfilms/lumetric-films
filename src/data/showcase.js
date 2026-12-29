@@ -108,23 +108,10 @@ const allSections = [
       "Short form edits made as the video editor and designer at The Model's Resource, a fashion startup: event coverage, street interviews, and runway week moments cut for Instagram and TikTok.",
     videos: [
       {
-        id: 'tmr-india-in-paris',
-        uploadDate: '2026-12-29',
-        title: "India in Paris \u00b7 Interview",
-        src: 'https://pub-f28b13e3d40748758fec68cce995c20a.r2.dev/tmr_india_in_paris.mp4',
-        // No poster file yet: the tile stays dark until the clip starts.
-        poster: false,
-        start: 0,
-        end: 6,
-        layout: 'vertical',
-        role: "Edited for The Model's Resource",
-        blurb: "An interview from Paris, cut for The Model's Resource socials.",
-      },
-      {
         id: 'tmr-la-watch-party',
         uploadDate: '2026-12-29',
         title: "La Watch Party",
-        src: 'https://pub-f28b13e3d40748758fec68cce995c20a.r2.dev/tmr_la_watch_party.mp4',
+        src: 'https://pub-f28b13e3d40748758fec68cce995c20a.r2.dev/La%20Watch%20Party%201.mp4',
         // No poster file yet: the tile stays dark until the clip starts.
         poster: false,
         start: 0,
@@ -137,7 +124,7 @@ const allSections = [
         id: 'tmr-kent-anthony-show',
         uploadDate: '2026-12-29',
         title: "Kent Anthony Show",
-        src: 'https://pub-f28b13e3d40748758fec68cce995c20a.r2.dev/tmr_kent_anthony_show.mp4',
+        src: 'https://pub-f28b13e3d40748758fec68cce995c20a.r2.dev/Kent%20Anthony%20Show.mp4',
         // No poster file yet: the tile stays dark until the clip starts.
         poster: false,
         start: 0,
@@ -150,7 +137,7 @@ const allSections = [
         id: 'tmr-gentlemans-journal-slowear',
         uploadDate: '2026-12-29',
         title: "Gentleman's Journal \u00d7 Slowear Event",
-        src: 'https://pub-f28b13e3d40748758fec68cce995c20a.r2.dev/tmr_gentlemans_journal_slowear.mp4',
+        src: 'https://pub-f28b13e3d40748758fec68cce995c20a.r2.dev/Gentleman%27s%20Journal%20And%20Slowear%20Event.mp4',
         // No poster file yet: the tile stays dark until the clip starts.
         poster: false,
         start: 0,
@@ -163,7 +150,7 @@ const allSections = [
         id: 'tmr-nadia-manjarrez-bridal',
         uploadDate: '2026-12-29',
         title: "Nadia Manjarrez Bridal",
-        src: 'https://pub-f28b13e3d40748758fec68cce995c20a.r2.dev/tmr_nadia_manjarrez_bridal.mp4',
+        src: 'https://pub-f28b13e3d40748758fec68cce995c20a.r2.dev/Nadia%20Manjarrez%20Bridal.mp4',
         // No poster file yet: the tile stays dark until the clip starts.
         poster: false,
         start: 0,
